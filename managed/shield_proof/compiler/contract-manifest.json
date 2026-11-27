@@ -1,0 +1,119 @@
+{
+  "manifest-version": "1",
+  "compiler-version": "0.36.1",
+  "compiler-commit": "7fa3a117c5e7efe9d2c51da04263e5f0b3509144",
+  "language-version": "0.28.0",
+  "runtime-version": "0.21.0",
+  "compiler": {
+    "type": "directory",
+    "contract-info.json": {
+      "type": "file",
+      "size": 4662,
+      "hash": "29f5ee505920fed3fe0aa9f5094feecf8eeec59be5e4125d07e0bb2917a5fd38"
+    }
+  },
+  "contract": {
+    "type": "directory",
+    "index.d.ts": {
+      "type": "file",
+      "size": 4325,
+      "hash": "ac3b55388e47a77e95cfb000691dca332e0e3f2370ad54984a700497bf1c9661"
+    },
+    "index.js": {
+      "type": "file",
+      "size": 68304,
+      "hash": "220bdbc1234a298ed2b118c8ab21ad8dd1b349abd550f776ad97bfeff2733f3b"
+    },
+    "index.js.map": {
+      "type": "file",
+      "size": 2987,
+      "hash": "d0f817af88c02ddbc597869256d465a0fe18dda9c21c08463e86d4099ea1bd17"
+    }
+  },
+  "zkir": {
+    "type": "directory",
+    "attestSolvency.bzkir": {
+      "type": "file",
+      "size": 2142,
+      "hash": "cf79e5f97137ee343a1ccf7d5dd1a26ee77a251ca3e580ab15bf87ad506b2502"
+    },
+    "attestSolvency.zkir": {
+      "type": "file",
+      "size": 7218,
+      "hash": "073e2cfea223ddba3ae5eb65143f7eec04917f3f4713a658fc78b7baac5f450d"
+    },
+    "initializeTreasury.bzkir": {
+      "type": "file",
+      "size": 531,
+      "hash": "6bf41e88d3e3ca8cbd8a704cdf7db6dfe893235ae3c34852f0f294332eb635c4"
+    },
+    "initializeTreasury.zkir": {
+      "type": "file",
+      "size": 2050,
+      "hash": "a77f3896bc4625969928d849aa83f2fd1aed33e6492993dac8393ffcfbec493a"
+    },
+    "rotateOperator.bzkir": {
+      "type": "file",
+      "size": 671,
+      "hash": "272b5ed77b915f51e3a94a6a0cdf668b7c520e08dc2cde0de3f1ba52bd4ad8a2"
+    },
+    "rotateOperator.zkir": {
+      "type": "file",
+      "size": 2385,
+      "hash": "de80c009f37c48a405f8e7663f01e5575ffdba139a2ade9f7b5a2f179cc3d5c3"
+    },
+    "verifyAuditorReceipt.bzkir": {
+      "type": "file",
+      "size": 336,
+      "hash": "a32b9727a811cd67ffcb4785974f3f196c606c70f73d4e634e5193d13e245820"
+    },
+    "verifyAuditorReceipt.zkir": {
+      "type": "file",
+      "size": 1187,
+      "hash": "eea55d5643c385d1418ed197d1e9d34e9dc4366c2d665bfa0ecf94b5c109e0aa"
+    }
+  },
+  "keys": {
+    "type": "directory",
+    "attestSolvency.prover": {
+      "type": "file",
+      "size": 22550894,
+      "hash": "1f58ead49397f29c29c43189d4025b42c09a333c7337ef6c8eea29c87479926a"
+    },
+    "attestSolvency.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "34f1f8b0ac2c224d0e46a759f14b72c95962f7416bf8f11e169a7b4adf4d2a3f"
+    },
+    "initializeTreasury.prover": {
+      "type": "file",
+      "size": 11277091,
+      "hash": "5ff083c1bde6e61da72037c29502a3a36490081d6e32624c0c6a570859564350"
+    },
+    "initializeTreasury.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "54bac966bd995394f0d7cc5322b11d12a16f4db75dd28e2c61207deeaf7fb49a"
+    },
+    "rotateOperator.prover": {
+      "type": "file",
+      "size": 11277231,
+      "hash": "6386c9ead603d4d9dd107ffafb76f95d1d8b6ae86b58e926dd85ea84b91d29b3"
+    },
+    "rotateOperator.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "26b69cca61d2fada3ce9e98971edb432ece181d833254d8a2c3544ce8d626903"
+    },
+    "verifyAuditorReceipt.prover": {
+      "type": "file",
+      "size": 224288,
+      "hash": "210326fe0c5c8d1f4929bd7f1f5a5207a6a9b4d585b84e41233f26eae4f20720"
+    },
+    "verifyAuditorReceipt.verifier": {
+      "type": "file",
+      "size": 1353,
+      "hash": "261709717a7a670c8f2261f02312539a33e8069397b876a46c0e437620bc0ce5"
+    }
+  }
+}

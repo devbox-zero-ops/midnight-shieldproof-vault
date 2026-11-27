@@ -1,0 +1,24 @@
+{
+  "version": { "major": 3, "minor": 1 },
+  "do_communications_commitment": true,
+  "inputs": [
+    { "name": "%claimedReceiptHash.0", "type": "Scalar<BLS12-381>" },
+    { "name": "%claimedReceiptHash.1", "type": "Scalar<BLS12-381>" }
+  ],
+  "outputs": [
+    "Scalar<BLS12-381>"
+  ],
+  "instructions": [
+    { "op": "constrain_bits", "val": "%claimedReceiptHash.0", "bits": 8 },
+    { "op": "constrain_bits", "val": "%claimedReceiptHash.1", "bits": 248 },
+    { "op": "public_input", "type": "Scalar<BLS12-381>", "output": "%t.2", "guard": null },
+    { "op": "public_input", "type": "Scalar<BLS12-381>", "output": "%t.3", "guard": null },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x30"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x50", "0x01", "0x01", "0x08"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x0c", "0x01", "0x20", "%t.2", "%t.3"] },
+    { "op": "test_eq", "output": "%t.4", "a": "%claimedReceiptHash.0", "b": "%t.2" },
+    { "op": "test_eq", "output": "%t.5", "a": "%claimedReceiptHash.1", "b": "%t.3" },
+    { "op": "cond_select", "output": "%t.6", "bit": "%t.4", "a": "%t.5", "b": "0x00" },
+    { "op": "output", "vals": ["%t.6"] }
+  ]
+}

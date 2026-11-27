@@ -1,0 +1,98 @@
+pragma language_version >= 0.28.0;
+
+import CompactStandardLibrary;
+
+struct CommitmentPayload {
+  domainTag: Bytes<32>;
+  reserves: Uint<64>;
+  liabilities: Uint<64>;
+  maxExposure: Uint<64>;
+  salt: Bytes<32>;
+}
+
+struct AuditorReceiptPayload {
+  commitment: Bytes<32>;
+  auditorPubKey: Bytes<32>;
+  requiredRatioBps: Uint<64>;
+  maxExposureBps: Uint<64>;
+  salt: Bytes<32>;
+}
+
+export ledger treasuryAdmin: Bytes<32>;
+export ledger epoch: Counter;
+export ledger verifiedEpochs: Counter;
+export ledger latestCommitment: Bytes<32>;
+export ledger latestThresholdBps: Uint<64>;
+export ledger latestMaxExposureBps: Uint<64>;
+export ledger isSolvent: Boolean;
+export ledger policyCompliant: Boolean;
+export ledger auditorDisclosureHash: Bytes<32>;
+
+witness localSecretKey(): Bytes<32>;
+witness privateReserveAmount(): Uint<64>;
+witness privateLiabilitiesAmount(): Uint<64>;
+witness privateMaxSingleExposure(): Uint<64>;
+witness privateAuditSalt(): Bytes<32>;
+
+export circuit initializeTreasury(domainTag: Bytes<32>): [] {
+  assert(treasuryAdmin == pad(32, ""), "Treasury already initialized");
+  const adminCommitment = persistentHash<Vector<2, Bytes<32>>>([domainTag, localSecretKey()]);
+  treasuryAdmin = disclose(adminCommitment);
+}
+
+export circuit attestSolvency(
+  domainTag: Bytes<32>,
+  requiredRatioBps: Uint<64>,
+  maxExposureBps: Uint<64>,
+  auditorPubKey: Bytes<32>
+): [] {
+  const callerCommitment = persistentHash<Vector<2, Bytes<32>>>([domainTag, localSecretKey()]);
+  assert(callerCommitment == treasuryAdmin, "Unauthorized operator");
+
+  const reserves = privateReserveAmount();
+  const liabilities = privateLiabilitiesAmount();
+  const maxExposure = privateMaxSingleExposure();
+  const salt = privateAuditSalt();
+
+  const solventOk = reserves * (10000 as Uint<64>) >= liabilities * requiredRatioBps;
+  const policyOk = maxExposure * (10000 as Uint<64>) <= reserves * maxExposureBps;
+
+  assert(solventOk, "Solvency ratio below required threshold");
+  assert(policyOk, "Single exposure exceeds concentration cap");
+
+  const commitment = persistentHash<CommitmentPayload>(CommitmentPayload {
+    domainTag: domainTag,
+    reserves: reserves,
+    liabilities: liabilities,
+    maxExposure: maxExposure,
+    salt: salt
+  });
+
+  const receiptHash = persistentHash<AuditorReceiptPayload>(AuditorReceiptPayload {
+    commitment: commitment,
+    auditorPubKey: auditorPubKey,
+    requiredRatioBps: requiredRatioBps,
+    maxExposureBps: maxExposureBps,
+    salt: salt
+  });
+
+  latestCommitment = disclose(commitment);
+  latestThresholdBps = disclose(requiredRatioBps);
+  latestMaxExposureBps = disclose(maxExposureBps);
+  isSolvent = disclose(solventOk);
+  policyCompliant = disclose(policyOk);
+  auditorDisclosureHash = disclose(receiptHash);
+
+  epoch.increment(1);
+  verifiedEpochs.increment(1);
+}
+
+export circuit verifyAuditorReceipt(claimedReceiptHash: Bytes<32>): Boolean {
+  return claimedReceiptHash == auditorDisclosureHash;
+}
+
+export circuit rotateOperator(domainTag: Bytes<32>, newAdminCommitment: Bytes<32>): [] {
+  const callerCommitment = persistentHash<Vector<2, Bytes<32>>>([domainTag, localSecretKey()]);
+  assert(callerCommitment == treasuryAdmin, "Unauthorized operator");
+  treasuryAdmin = disclose(newAdminCommitment);
+}
